@@ -210,6 +210,7 @@
             text-align: right;
             transition: all 0.2s;
             cursor: pointer;
+            user-select: none;
         }
 
         .category-link:hover, .category-link.active {
@@ -231,6 +232,7 @@
             padding-bottom: 0.75rem;
             border-bottom: 2px solid var(--swiggy-black);
             margin-bottom: 1.5rem;
+            margin-top: 1rem;
         }
 
         .menu-item-card {
@@ -314,7 +316,7 @@
             border: 1px solid var(--swiggy-border);
         }
 
-        /* Swiggy ADD overlay button */
+        /* Swiggy ADD button */
         .swiggy-add-btn {
             position: absolute;
             bottom: -15px;
@@ -335,7 +337,8 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s ease-out;
-            min-width: 90px;
+            min-width: 95px;
+            user-select: none;
         }
 
         .swiggy-add-btn:hover {
@@ -343,27 +346,43 @@
             transform: translateX(-50%) translateY(-1px);
         }
 
-        .swiggy-add-btn.active {
-            color: #ffffff;
+        /* Active Qty Selector Button */
+        .swiggy-qty-btn {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
             background-color: var(--swiggy-green);
-            border-color: var(--swiggy-green);
+            border: 1px solid var(--swiggy-green);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            color: #ffffff;
+            font-weight: 800;
             padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 0.8rem;
+            min-width: 95px;
+            user-select: none;
         }
 
-        .swiggy-add-btn.active span {
+        .swiggy-qty-btn span {
             cursor: pointer;
+            padding: 0 0.4rem;
             font-size: 1rem;
-            padding: 0 0.25rem;
             display: inline-block;
             transition: transform 0.1s;
         }
 
-        .swiggy-add-btn.active span:active {
-            transform: scale(1.2);
+        .swiggy-qty-btn span:active {
+            transform: scale(1.3);
+        }
+
+        .swiggy-qty-val {
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
         /* Right Cart/Checkout Column */
@@ -439,11 +458,13 @@
             gap: 0.6rem;
             font-weight: 700;
             color: var(--swiggy-green);
+            user-select: none;
         }
 
         .basket-item-controls span {
             cursor: pointer;
             font-size: 0.85rem;
+            padding: 0 0.2rem;
         }
 
         .basket-item-price {
@@ -715,84 +736,19 @@
             <!-- Category: Apparel -->
             <div id="cat-apparel">
                 <h2 class="category-section-title">Developer Apparel</h2>
-                
-                <!-- Item Card 1 -->
-                <div class="menu-item-card">
-                    <div class="item-details">
-                        <div class="category-indicator">
-                            <div class="indicator-dot"></div>
-                        </div>
-                        <h3 class="item-name">Git Commit T-Shirt</h3>
-                        <div class="item-price">$24.99</div>
-                        <div class="item-rating"><i class="fa-solid fa-star"></i> 5.0</div>
-                        <p class="item-description">Ultra-soft developer wear printed with: Eat. Sleep. Commit. Push. Repeat. High comfort cotton blend.</p>
-                    </div>
-                    <div class="item-media">
-                        <i class="fa-solid fa-shirt" style="color: #ec4899;"></i>
-                        <button class="swiggy-add-btn" id="add-btn-1" onclick="addItem(1, 'Git Commit T-Shirt', 24.99, 'fa-shirt', '#ec4899')">Add</button>
-                    </div>
-                </div>
+                <div class="category-items-container" id="container-apparel"></div>
             </div>
 
             <!-- Category: Mugs -->
             <div id="cat-mugs">
                 <h2 class="category-section-title">Containerized Mugs</h2>
-
-                <!-- Item Card 2 -->
-                <div class="menu-item-card">
-                    <div class="item-details">
-                        <div class="category-indicator">
-                            <div class="indicator-dot"></div>
-                        </div>
-                        <h3 class="item-name">Docker Coffee Mug</h3>
-                        <div class="item-price">$19.99</div>
-                        <div class="item-rating"><i class="fa-solid fa-star"></i> 4.8</div>
-                        <p class="item-description">Keep your hot java isolated. Durable ceramic mug designed for high availability and zero spills.</p>
-                    </div>
-                    <div class="item-media">
-                        <i class="fa-solid fa-mug-hot" style="color: #38bdf8;"></i>
-                        <button class="swiggy-add-btn" id="add-btn-2" onclick="addItem(2, 'Docker Coffee Mug', 19.99, 'fa-mug-hot', '#38bdf8')">Add</button>
-                    </div>
-                </div>
+                <div class="category-items-container" id="container-mugs"></div>
             </div>
 
             <!-- Category: Hardware -->
             <div id="cat-hardware">
                 <h2 class="category-section-title">Automation Hardware</h2>
-
-                <!-- Item Card 3 -->
-                <div class="menu-item-card">
-                    <div class="item-details">
-                        <div class="category-indicator hardware">
-                            <div class="indicator-dot"></div>
-                        </div>
-                        <h3 class="item-name">Jenkins Butler Hat</h3>
-                        <div class="item-price">$14.99</div>
-                        <div class="item-rating"><i class="fa-solid fa-star"></i> 4.1</div>
-                        <p class="item-description">A signature red and white butler cap for automation specialists. Keeps your server cool and secure.</p>
-                    </div>
-                    <div class="item-media">
-                        <i class="fa-solid fa-graduation-cap" style="color: #fbbf24;"></i>
-                        <button class="swiggy-add-btn" id="add-btn-3" onclick="addItem(3, 'Jenkins Butler Hat', 14.99, 'fa-graduation-cap', '#fbbf24')">Add</button>
-                    </div>
-                </div>
-
-                <!-- Item Card 4 -->
-                <div class="menu-item-card">
-                    <div class="item-details">
-                        <div class="category-indicator hardware">
-                            <div class="indicator-dot"></div>
-                        </div>
-                        <h3 class="item-name">K8s Mech Keyboard</h3>
-                        <div class="item-price">$129.99</div>
-                        <div class="item-rating"><i class="fa-solid fa-star"></i> 4.9</div>
-                        <p class="item-description">Hot-swappable switches with robust tactile feedback. Custom shortcuts configured for kubectl commands.</p>
-                    </div>
-                    <div class="item-media">
-                        <i class="fa-solid fa-keyboard" style="color: #10b981;"></i>
-                        <button class="swiggy-add-btn" id="add-btn-4" onclick="addItem(4, 'K8s Mech Keyboard', 129.99, 'fa-keyboard', '#10b981')">Add</button>
-                    </div>
-                </div>
+                <div class="category-items-container" id="container-hardware"></div>
             </div>
 
         </div>
@@ -873,6 +829,50 @@
 
     <!-- Logic -->
     <script>
+        // Structured Product Catalog
+        const products = [
+            {
+                id: 1,
+                name: 'Git Commit T-Shirt',
+                price: 24.99,
+                iconClass: 'fa-shirt',
+                iconColor: '#ec4899',
+                category: 'apparel',
+                desc: 'Ultra-soft developer wear printed with: Eat. Sleep. Commit. Push. Repeat. High comfort cotton blend.',
+                rating: '5.0'
+            },
+            {
+                id: 2,
+                name: 'Docker Coffee Mug',
+                price: 19.99,
+                iconClass: 'fa-mug-hot',
+                iconColor: '#38bdf8',
+                category: 'mugs',
+                desc: 'Keep your hot java isolated. Durable ceramic mug designed for high availability and zero spills.',
+                rating: '4.8'
+            },
+            {
+                id: 3,
+                name: 'Jenkins Butler Hat',
+                price: 14.99,
+                iconClass: 'fa-graduation-cap',
+                iconColor: '#fbbf24',
+                category: 'hardware',
+                desc: 'A signature cap for automation specialists. Keeps your server cool and secure.',
+                rating: '4.1'
+            },
+            {
+                id: 4,
+                name: 'K8s Mech Keyboard',
+                price: 129.99,
+                iconClass: 'fa-keyboard',
+                iconColor: '#10b981',
+                category: 'hardware',
+                desc: 'Hot-swappable tactile switches. Custom shortcuts pre-configured for kubectl commands.',
+                rating: '4.9'
+            }
+        ];
+
         let cart = [];
         let couponApplied = false;
         const discountRate = 0.20;
@@ -880,12 +880,69 @@
         const deliveryFee = 2.50;
         const platformFee = 0.50;
 
+        // Initialize Catalog display
+        renderMenu();
+
+        function renderMenu() {
+            // Group and insert products dynamically
+            const apparelContainer = document.getElementById('container-apparel');
+            const mugsContainer = document.getElementById('container-mugs');
+            const hardwareContainer = document.getElementById('container-hardware');
+
+            apparelContainer.innerHTML = '';
+            mugsContainer.innerHTML = '';
+            hardwareContainer.innerHTML = '';
+
+            products.forEach(p => {
+                const cartItem = cart.find(item => item.id === p.id);
+                const qty = cartItem ? cartItem.quantity : 0;
+                
+                // Construct add/qty overlay button
+                let buttonHTML = '';
+                if (qty === 0) {
+                    buttonHTML = `<button class="swiggy-add-btn" onclick="addItem(${p.id})">Add</button>`;
+                } else {
+                    buttonHTML = `
+                        <div class="swiggy-qty-btn">
+                            <span onclick="decreaseQty(${p.id})">&#8722;</span>
+                            <span class="swiggy-qty-val">${qty}</span>
+                            <span onclick="increaseQty(${p.id})">&#43;</span>
+                        </div>
+                    `;
+                }
+
+                const itemHTML = `
+                    <div class="menu-item-card">
+                        <div class="item-details">
+                            <div class="category-indicator ${p.category === 'hardware' ? 'hardware' : ''}">
+                                <div class="indicator-dot"></div>
+                            </div>
+                            <h3 class="item-name">${p.name}</h3>
+                            <div class="item-price">$${p.price.toFixed(2)}</div>
+                            <div class="item-rating"><i class="fa-solid fa-star"></i> ${p.rating}</div>
+                            <p class="item-description">${p.desc}</p>
+                        </div>
+                        <div class="item-media">
+                            <i class="fa-solid ${p.iconClass}" style="color: ${p.iconColor};"></i>
+                            ${buttonHTML}
+                        </div>
+                    </div>
+                `;
+
+                if (p.category === 'apparel') {
+                    apparelContainer.insertAdjacentHTML('beforeend', itemHTML);
+                } else if (p.category === 'mugs') {
+                    mugsContainer.insertAdjacentHTML('beforeend', itemHTML);
+                } else if (p.category === 'hardware') {
+                    hardwareContainer.insertAdjacentHTML('beforeend', itemHTML);
+                }
+            });
+        }
+
         function scrollToCategory(catId) {
-            // Remove active style from links
             document.querySelectorAll('.category-link').forEach(link => link.classList.remove('active'));
             document.getElementById('link-' + catId).classList.add('active');
 
-            // Scroll to division
             const el = document.getElementById('cat-' + catId);
             const headerOffset = 100;
             const elementPosition = el.getBoundingClientRect().top;
@@ -897,7 +954,7 @@
             });
         }
 
-        // Active tab detection on scroll
+        // Active category linkage on scroll
         window.addEventListener('scroll', () => {
             const categories = ['apparel', 'mugs', 'hardware'];
             let current = 'apparel';
@@ -905,7 +962,7 @@
             for (const cat of categories) {
                 const el = document.getElementById('cat-' + cat);
                 const rect = el.getBoundingClientRect();
-                if (rect.top <= 150) {
+                if (rect.top <= 160) {
                     current = cat;
                 }
             }
@@ -918,21 +975,24 @@
             document.getElementById('cart-column').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function addItem(id, name, price, iconClass, iconColor) {
+        function addItem(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
             const index = cart.findIndex(item => item.id === id);
             if (index > -1) {
                 cart[index].quantity += 1;
             } else {
                 cart.push({
-                    id: id,
-                    name: name,
-                    price: price,
-                    iconClass: iconClass,
-                    iconColor: iconColor,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    iconClass: product.iconClass,
+                    iconColor: product.iconColor,
                     quantity: 1
                 });
             }
-            updateCart();
+            updateCartState();
         }
 
         function decreaseQty(id) {
@@ -942,7 +1002,7 @@
                 if (cart[index].quantity <= 0) {
                     cart.splice(index, 1);
                 }
-                updateCart();
+                updateCartState();
             }
         }
 
@@ -950,33 +1010,22 @@
             const index = cart.findIndex(item => item.id === id);
             if (index > -1) {
                 cart[index].quantity += 1;
-                updateCart();
+                updateCartState();
             }
         }
 
-        function updateCart() {
+        function updateCartState() {
+            // Render the items and buttons
+            renderMenu();
+            
             const emptyState = document.getElementById('basket-empty');
             const itemsList = document.getElementById('basket-items');
             const promoContainer = document.getElementById('basket-promo');
             const billDetails = document.getElementById('bill-details');
             const payBtn = document.getElementById('pay-btn');
             
-            // Total quantity
             const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
             document.getElementById('nav-cart-badge').innerText = totalQty;
-
-            // Reset item menu buttons
-            document.querySelectorAll('.swiggy-add-btn').forEach(btn => {
-                const id = parseInt(btn.id.split('-').pop());
-                const cartItem = cart.find(item => item.id === id);
-                if (cartItem) {
-                    btn.classList.add('active');
-                    btn.innerHTML = `<span onclick="event.stopPropagation(); decreaseQty(${id})">&#8722;</span> <span>${cartItem.quantity}</span> <span onclick="event.stopPropagation(); increaseQty(${id})">&#43;</span>`;
-                } else {
-                    btn.classList.remove('active');
-                    btn.innerText = 'Add';
-                }
-            });
 
             if (cart.length === 0) {
                 emptyState.style.display = 'flex';
@@ -994,7 +1043,7 @@
             billDetails.style.display = 'flex';
             payBtn.disabled = false;
 
-            // Render Basket Items list
+            // Render right side basket items
             itemsList.innerHTML = cart.map(item => `
                 <div class="basket-item">
                     <div class="basket-item-info">
@@ -1010,7 +1059,7 @@
                 </div>
             `).join('');
 
-            // Totals math
+            // Calculate billing details
             const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
             let discount = 0;
 
@@ -1042,16 +1091,16 @@
                 couponApplied = true;
                 statusMsg.innerText = 'DEVOPS20 coupon applied! 20% discount added successfully.';
                 statusMsg.className = 'promo-status success';
-                updateCart();
+                updateCartState();
             } else if (promoVal === '') {
                 couponApplied = false;
                 statusMsg.style.display = 'none';
-                updateCart();
+                updateCartState();
             } else {
                 couponApplied = false;
                 statusMsg.innerText = 'Invalid coupon code. Try DEVOPS20.';
                 statusMsg.className = 'promo-status error';
-                updateCart();
+                updateCartState();
             }
         }
 
@@ -1061,12 +1110,12 @@
 
         function closeModal() {
             document.getElementById('modal-overlay').classList.remove('open');
-            // Reset checkout state
+            // Reset state
             cart = [];
             couponApplied = false;
             document.getElementById('promo-box').value = '';
             document.getElementById('promo-status').style.display = 'none';
-            updateCart();
+            updateCartState();
         }
     </script>
 </body>
